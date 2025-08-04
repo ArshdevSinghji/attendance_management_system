@@ -65,7 +65,9 @@ export class ClassRepository extends Repository<Class> {
       qb.take(limit);
     }
 
-    return await qb.getMany();
+    const count = await qb.getCount();
+
+    return { count, classes: await qb.getMany() };
   }
 
   async updateClass(
